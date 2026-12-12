@@ -2,7 +2,6 @@ import React from 'react'
 import Navbar from './components/website/Navbar'
 import { demoBusinesses } from './data/demo-business'
 import HeroSection from './components/website/HeroSection';
-
 function page() {
   const business = demoBusinesses.find(
     (item)=> item.slug=== "atlantic-coast"
@@ -14,7 +13,8 @@ function page() {
   return (
     <div>
       <Navbar business={business} />
-      <HeroSection/>
+      <HeroSection  business={business} />
+      
     </div>
   )
 }

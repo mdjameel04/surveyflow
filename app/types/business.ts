@@ -1,3 +1,23 @@
+export interface Credential {
+  abbr: string; // short mark inside the circle: "SAMS®", "ABYC", "USCG"
+  label: string; // "Accredited Marine Surveyor"
+  description: string; // shown on lg screens
+}
+
+export interface HeroContent {
+  bigWord: string; // giant background word, keep it <= 7 letters
+  headlineLines: string[]; // plain lines, e.g. ["Independent Marine", "Surveys for"]
+  headlineHighlight: string[]; // italic orange lines, e.g. ["Confident", "Decisions."]
+  description: string;
+  primaryCtaLabel: string;
+  secondaryCtaLabel: string;
+  sampleReportUrl?: string; // hide secondary button if missing
+  backgroundImage: string;
+  backgroundAlt: string;
+  yachtImage: string;
+  yachtAlt: string;
+}
+
 export interface Business {
   slug: string;
   name: string;
@@ -13,15 +33,7 @@ export interface Business {
     address?: string;
     hours: string;
   };
+
+  hero: HeroContent;
+  credentials: Credential[];
 }
-
-
-
-
-
-   {/* 2. Typography */}
-      {/* <div className="absolute inset-x-0 top-[28%%] z-0 flex justify-center overflow-hidden sm:top-[29%] lg:top-[24%]">
-        <h1 className="whitespace-nowrap  text-[22vw] font-bold leading-none tracking-[0.065em] text-white sm:text-[19vw] md:text-[16vw] lg:text-[16vw]">
-          MARINE
-        </h1>
-      </div> */}
