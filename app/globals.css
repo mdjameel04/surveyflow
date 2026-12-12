@@ -1,26 +1,298 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
+
+/* ========================================
+   ATLANTIC COAST — DESIGN SYSTEM
+======================================== */
 
 @theme inline {
+  /* Typography */
+  --font-sans: var(--font-dm-sans);
+  --font-heading: var(--font-manrope);
+  --font-accent: var(--font-cormorant);
+  --font-mono: var(--font-geist-mono);
+
+  /* Brand Colors */
+  --color-ocean: var(--ocean);
+  --color-ivory: var(--ivory);
+  --color-orange: var(--orange);
+  --color-sea-mist: var(--sea-mist);
+  --color-charcoal: var(--charcoal);
+  --color-slate: var(--slate);
+
+  /* Shadcn Colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ========================================
+   LIGHT THEME — ATLANTIC COAST
+======================================== */
+
+:root {
+  /* Brand Palette */
+  --ocean: #07343c;
+  --ivory: #f5f1e8;
+  --orange: #e88935;
+  --sea-mist: #dce6e1;
+  --charcoal: #202b2c;
+  --slate: #667477;
+
+  /* Main Theme */
+  --background: #f5f1e8;
+  --foreground: #202b2c;
+
+  /* Cards */
+  --card: #fcfaf5;
+  --card-foreground: #202b2c;
+
+  /* Popovers */
+  --popover: #fcfaf5;
+  --popover-foreground: #202b2c;
+
+  /* Primary */
+  --primary: #07343c;
+  --primary-foreground: #f5f1e8;
+
+  /* Secondary */
+  --secondary: #dce6e1;
+  --secondary-foreground: #07343c;
+
+  /* Muted */
+  --muted: #eae7de;
+  --muted-foreground: #667477;
+
+  /* Accent */
+  --accent: #e88935;
+  --accent-foreground: #ffffff;
+
+  /* Destructive */
+  --destructive: #c74735;
+
+  /* Borders & Inputs */
+  --border: #dedcd3;
+  --input: #dedcd3;
+  --ring: #e88935;
+
+  /* Charts */
+  --chart-1: #07343c;
+  --chart-2: #e88935;
+  --chart-3: #667477;
+  --chart-4: #8fa99d;
+  --chart-5: #b8a58b;
+
+  /* Radius */
+  --radius: 0.625rem;
+
+  /* Sidebar */
+  --sidebar: #f5f1e8;
+  --sidebar-foreground: #202b2c;
+  --sidebar-primary: #07343c;
+  --sidebar-primary-foreground: #f5f1e8;
+  --sidebar-accent: #dce6e1;
+  --sidebar-accent-foreground: #07343c;
+  --sidebar-border: #dedcd3;
+  --sidebar-ring: #e88935;
+}
+
+/* ========================================
+   DARK THEME
+======================================== */
+
+.dark {
+  --background: #07343c;
+  --foreground: #f5f1e8;
+
+  --card: #0b4149;
+  --card-foreground: #f5f1e8;
+
+  --popover: #0b4149;
+  --popover-foreground: #f5f1e8;
+
+  --primary: #e88935;
+  --primary-foreground: #07343c;
+
+  --secondary: #164d53;
+  --secondary-foreground: #f5f1e8;
+
+  --muted: #164d53;
+  --muted-foreground: #b2c1bd;
+
+  --accent: #e88935;
+  --accent-foreground: #07343c;
+
+  --destructive: #e05d50;
+
+  --border: #28565b;
+  --input: #28565b;
+  --ring: #e88935;
+
+  --chart-1: #e88935;
+  --chart-2: #8fa99d;
+  --chart-3: #f5f1e8;
+  --chart-4: #b8a58b;
+  --chart-5: #667477;
+
+  --sidebar: #062d34;
+  --sidebar-foreground: #f5f1e8;
+  --sidebar-primary: #e88935;
+  --sidebar-primary-foreground: #07343c;
+  --sidebar-accent: #164d53;
+  --sidebar-accent-foreground: #f5f1e8;
+  --sidebar-border: #28565b;
+  --sidebar-ring: #e88935;
+}
+
+/* ========================================
+   BASE STYLES
+======================================== */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-dm-sans), sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-manrope), sans-serif;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  ::selection {
+    background: var(--orange);
+    color: #ffffff;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ========================================
+   TYPOGRAPHY UTILITIES
+======================================== */
+
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-manrope), sans-serif;
+  }
+
+  .font-body {
+    font-family: var(--font-dm-sans), sans-serif;
+  }
+
+  .font-accent {
+    font-family: var(--font-cormorant), serif;
+    font-style: italic;
+  }
+
+  .text-ocean {
+    color: var(--ocean);
+  }
+
+  .text-orange {
+    color: var(--orange);
+  }
+
+  .bg-ocean {
+    background-color: var(--ocean);
+  }
+
+  .bg-ivory {
+    background-color: var(--ivory);
+  }
+
+  .bg-sea-mist {
+    background-color: var(--sea-mist);
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
