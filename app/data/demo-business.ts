@@ -49,5 +49,21 @@ export const demoBusinesses: Business[] = [
         description: "22+ Years Marine Engineering",
       },
     ],
+
+
+    about : {
+      eyebrow: "About us",
+  titleTop: "Trusted Marine Surveyors in",
+  titleAccent: "South Florida",
+  description:
+    "Independent, objective, and professional inspection services for recreational and commercial vessels.",
+  ctaLabel: "Learn More",
+  ctaHref: "/about",
+  images: {
+    main: "/images/about-surveyor.jpg",
+    top: "/images/about-cleat.jpg",
+    bottom: "/images/about-helm.jpg",
+  },
+    }
   },
 ];

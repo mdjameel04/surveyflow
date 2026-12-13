@@ -4,6 +4,22 @@ export interface Credential {
   description: string; // shown on lg screens
 }
 
+
+export interface AboutContent {
+  eyebrow: string;
+  titleTop: string; // "Trusted Marine Surveyors in"
+  titleAccent: string; // "South Florida" (navy colour mein dikhta hai)
+  description: string;
+  ctaLabel: string;
+  ctaHref: string; // slug-aware banana ho to "/[slug]/about" jaisa rakh
+  images: {
+    main: string;
+    top: string;
+    bottom: string;
+  };
+}
+
+
 export interface HeroContent {
   bigWord: string; // giant background word, keep it <= 7 letters
   headlineLines: string[]; // plain lines, e.g. ["Independent Marine", "Surveys for"]
@@ -36,4 +52,5 @@ export interface Business {
 
   hero: HeroContent;
   credentials: Credential[];
+    about: AboutContent;
 }

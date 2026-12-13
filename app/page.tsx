@@ -2,6 +2,7 @@ import React from 'react'
 import Navbar from './components/website/Navbar'
 import { demoBusinesses } from './data/demo-business'
 import HeroSection from './components/website/HeroSection';
+import AboutSection from './components/website/AboutSection';
 function page() {
   const business = demoBusinesses.find(
     (item)=> item.slug=== "atlantic-coast"
@@ -14,6 +15,7 @@ function page() {
     <div>
       <Navbar business={business} />
       <HeroSection  business={business} />
+      <AboutSection business={business} />
       
     </div>
   )
