@@ -79,5 +79,34 @@ export const demoBusinesses: Business[] = [
     { icon: "handshake", title: "Confident Decision" },
   ],
 },
+
+ 
+coverage: {
+  eyebrow: "Coverage",
+  title: "Serving All Major Marinas & Ports",
+  description:
+    "Mobile dockside surveying and inspections across all local harbors, yacht clubs, shipyards, and private slips. Reports accepted by all major lenders and underwriters.",
+  image: "/images/coverage-img.webp",
+  imageAlt:
+    "Aerial view of a marina with yachts docked along the waterway",
+  radiusLabel: "50-Mile Service Radius",
+  dispatchTitle: "Mobile Dockside Dispatch",
+  rating: "4.9 Google Rated",
+  tag: "All Local Waterways & Marinas",
+  radarText: "Coverage Radius • On-Site Marine Surveying",
+  listTitle: "Key Harbors & Marinas Covered",
+  marinas: [
+    "Bahia Mar Yachting Center",
+    "Lauderdale Marine Center & Shipyard",
+    "Pier Sixty-Six Marina & Resort",
+    "Harbour Towne Marina",
+    "Miami Beach Marina & Yacht Club",
+    "Palm Beach & Boca Raton Harbors",
+  ],
+  note:
+    "Serving private slips, commercial yards, and haul-out facilities. Don't see your marina? Contact us to schedule.",
+},
+
+
   },
 ];

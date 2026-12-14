@@ -8,6 +8,7 @@ import InspectionScope from './components/website/InspectionScope';
 import Coverage from './components/website/Coverage';
 import Testimonials from './components/website/Testimonials';
 import Footer from './components/website/Footer';
+import ContactForm from './components/website/ContactForm';
 
 function page() {
   const business = demoBusinesses.find(
@@ -24,8 +25,9 @@ function page() {
       <AboutSection business={business} />
       <ProcessSection />
       <InspectionScope/>
-      <Coverage/>
+      <Coverage business={business} />
       <Testimonials/>
+      <ContactForm/>
       <Footer/>
       
      

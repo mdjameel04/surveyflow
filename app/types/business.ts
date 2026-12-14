@@ -5,6 +5,25 @@ export interface Credential {
 }
 
 
+
+export interface CoverageData {
+  eyebrow: string;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  radiusLabel: string;
+  dispatchTitle: string;
+  rating: string;
+  tag: string;
+  radarText: string;
+  listTitle: string;
+  marinas: string[];
+  note: string;
+}
+
+
+
 export type ProcessIcon = "calendar" | "vessel" | "report" | "handshake";
 
 export interface ProcessStep {
@@ -70,6 +89,7 @@ export interface Business {
   credentials: Credential[];
     about: AboutContent;
     process: ProcessContent;
+    coverage: CoverageData;
 }
 
 
