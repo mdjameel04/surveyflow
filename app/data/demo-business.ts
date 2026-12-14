@@ -53,8 +53,7 @@ export const demoBusinesses: Business[] = [
 
     about : {
       eyebrow: "About us",
-  titleTop: "Trusted Marine Surveyors in",
-  titleAccent: "South Florida",
+  titleTop: "A Surveyor on Your Side",
   description:
     "Independent, objective, and professional inspection services for recreational and commercial vessels.",
   ctaLabel: "Learn More",
@@ -64,6 +63,21 @@ export const demoBusinesses: Business[] = [
     top: "/images/about-cleat.jpg",
     bottom: "/images/about-helm.jpg",
   },
-    }
+    },
+
+
+    process: {
+  eyebrow: "Our process",
+  titleTop: "A Simple,",
+  titleAccent: "Clear Process",
+  description:
+    "From request to results, we make the inspection experience easy and transparent.",
+  steps: [
+    { icon: "calendar", title: "Request a Survey" },
+    { icon: "vessel", title: "Vessel Inspection" },
+    { icon: "report", title: "Detailed Report" },
+    { icon: "handshake", title: "Confident Decision" },
+  ],
+},
   },
 ];

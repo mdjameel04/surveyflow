@@ -3,6 +3,12 @@ import Navbar from './components/website/Navbar'
 import { demoBusinesses } from './data/demo-business'
 import HeroSection from './components/website/HeroSection';
 import AboutSection from './components/website/AboutSection';
+import ProcessSection from './components/website/ProcessSection';
+import InspectionScope from './components/website/InspectionScope';
+import Coverage from './components/website/Coverage';
+import Testimonials from './components/website/Testimonials';
+import Footer from './components/website/Footer';
+
 function page() {
   const business = demoBusinesses.find(
     (item)=> item.slug=== "atlantic-coast"
@@ -16,7 +22,13 @@ function page() {
       <Navbar business={business} />
       <HeroSection  business={business} />
       <AboutSection business={business} />
+      <ProcessSection />
+      <InspectionScope/>
+      <Coverage/>
+      <Testimonials/>
+      <Footer/>
       
+     
     </div>
   )
 }

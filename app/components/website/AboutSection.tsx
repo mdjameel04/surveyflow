@@ -76,7 +76,7 @@ export default function AboutSection({ business }: { business: Business }) {
 
           <h2 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-slate-950 sm:text-5xl">
             {data.titleTop}{" "}
-            <span className="block text-[#0e4a6e]">{data.titleAccent}</span>
+            {/* <span className="block text-[#0e4a6e]">{data.titleAccent}</span> */}
           </h2>
 
           <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-slate-800">

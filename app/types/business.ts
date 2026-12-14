@@ -5,10 +5,26 @@ export interface Credential {
 }
 
 
+export type ProcessIcon = "calendar" | "vessel" | "report" | "handshake";
+
+export interface ProcessStep {
+  icon: ProcessIcon;
+  title: string;
+}
+
+export interface ProcessContent {
+  eyebrow: string;
+  titleTop: string;
+  titleAccent: string; // navy colour mein dikhta hai
+  description: string;
+  steps: ProcessStep[];
+}
+
+
 export interface AboutContent {
   eyebrow: string;
   titleTop: string; // "Trusted Marine Surveyors in"
-  titleAccent: string; // "South Florida" (navy colour mein dikhta hai)
+  // titleAccent: string; // "South Florida" (navy colour mein dikhta hai)
   description: string;
   ctaLabel: string;
   ctaHref: string; // slug-aware banana ho to "/[slug]/about" jaisa rakh
@@ -53,4 +69,7 @@ export interface Business {
   hero: HeroContent;
   credentials: Credential[];
     about: AboutContent;
+    process: ProcessContent;
 }
+
+
