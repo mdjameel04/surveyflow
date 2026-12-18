@@ -2,7 +2,7 @@
 "use client";
 
 import { useRef } from "react";
-import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 type Testimonial = {
   quote: string;
@@ -17,25 +17,49 @@ const testimonials: Testimonial[] = [
       "Extremely thorough and professional. The report was detailed, clear, and gave me the confidence to move forward with the purchase.",
     name: "Michael R.",
     company: "2018 Grady-White 335",
-    avatar: "/img2.jpg",
+    // avatar: "/img2.jpg",
   },
   {
     quote:
       "As a yacht broker, I rely on professionals I can trust. The survey was always accepted by lenders and underwriters.",
     name: "Jessica L.",
     company: "Yacht Broker – Fort Lauderdale",
-    avatar: "/img3.png",
+    // avatar: "/img3.png",
   },
   {
     quote:
       "Excellent service from start to finish. The haul-out, sea trial, and report were well organized and professional.",
     name: "David M.",
     company: "2020 Sea Ray Sundancer 400",
-    avatar: "/img1.png",
+    // avatar: "/img1.png",
+  },
+  {
+    quote:
+      "The entire survey process was smooth and professional. Every detail was explained clearly, and the final report was excellent.",
+    name: "Robert K.",
+    company: "2021 Boston Whaler 350",
+  },
+  {
+    quote:
+      "Outstanding attention to detail. Their inspection helped us understand the vessel's condition before making our investment.",
+    name: "Sarah T.",
+    company: "Yacht Owner – Miami",
+  },
+  {
+    quote:
+      "Professional, knowledgeable, and reliable. I would absolutely recommend their marine surveying services.",
+    name: "James P.",
+    company: "2019 Sea Ray 460",
   },
 ];
 
-function Avatar({ name, src }: { name: string; src?: string }) {
+function Avatar({
+  name,
+  src,
+}: {
+  name: string;
+  src?: string;
+}) {
   return (
     <div className="relative size-11 shrink-0 overflow-hidden rounded-full bg-[#E5E1D8]">
       {src ? (
@@ -61,104 +85,122 @@ export default function Testimonials() {
   const trackRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: 1 | -1) => {
-    trackRef.current?.scrollBy({
-      left: direction * trackRef.current.clientWidth * 0.8,
+    if (!trackRef.current) return;
+
+    const track = trackRef.current;
+    const card = track.querySelector(".testimonial-card");
+
+    if (!card) return;
+
+    const cardWidth = card.getBoundingClientRect().width;
+    const gap = 0;
+
+    track.scrollBy({
+      left: direction * (cardWidth + gap),
       behavior: "smooth",
     });
   };
 
   return (
-    <section
-      id="reviews"
-      className="bg-[#F6F5F1] px-6 py-16 sm:px-10 lg:py-20"
-    >
-      <div className="mx-auto max-w-7xl">
+    <section className="border-t border-[#E4E0D8] bg-[#F8F7F4] py-24">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
-        <div className="grid gap-10 lg:grid-cols-[180px_1fr] lg:gap-12">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
 
-          {/* Section heading */}
-          <div className="flex flex-col justify-between gap-6">
+          {/* Left Content */}
+          <div className="lg:col-span-3">
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#8A6A2F]">
+              Client Feedback
+            </p>
 
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#102D38]">
-                  Client Feedback
-                </span>
-                <span className="h-px w-8 bg-[#E98524]" />
-              </div>
+            <h2 className="mt-4 text-3xl font-light tracking-tight text-[#0B1B2B] sm:text-4xl">
+              Trusted by{" "}
+              <span className="font-serif italic text-[#C5A059]">
+                Vessel
+              </span>{" "}
+              Owners.
+            </h2>
 
-              <h2 className="mt-4 text-3xl font-medium leading-[1.1] tracking-tight text-[#09232E]">
-                Trusted by
-                <br />
-                Vessel Owners.
-              </h2>
-            </div>
+            <p className="mt-4 text-sm leading-relaxed text-[#5E6B7A]">
+              Independent, lender-accepted reports relied on by buyers,
+              yacht brokers, and marine insurers across South Florida.
+            </p>
 
             {/* Navigation */}
-            <div className="flex items-center gap-2">
+            <div className="mt-8 flex items-center gap-3">
               <button
                 onClick={() => scroll(-1)}
-                aria-label="Previous reviews"
-                className="grid size-9 place-items-center rounded-full border border-[#09232E]/40 text-[#09232E] transition-colors hover:border-[#E98524] hover:bg-[#E98524] hover:text-white"
+                aria-label="Previous testimonials"
+                className="grid size-11 place-items-center rounded-full border border-[#D8D2C6] text-[#0B1B2B] transition hover:bg-[#0B2935] hover:text-white"
               >
-                <ArrowLeft size={15} />
+                <ArrowLeft size={18} />
               </button>
 
               <button
                 onClick={() => scroll(1)}
-                aria-label="Next reviews"
-                className="grid size-9 place-items-center rounded-full border border-[#09232E]/40 text-[#09232E] transition-colors hover:border-[#E98524] hover:bg-[#E98524] hover:text-white"
+                aria-label="Next testimonials"
+                className="grid size-11 place-items-center rounded-full border border-[#D8D2C6] text-[#0B1B2B] transition hover:bg-[#0B2935] hover:text-white"
               >
-                <ArrowRight size={15} />
+                <ArrowRight size={18} />
               </button>
             </div>
           </div>
 
-          {/* Reviews */}
-          <div
-            ref={trackRef}
-            className="grid grid-flow-col auto-cols-[88%] gap-0 overflow-x-auto snap-x snap-mandatory scrollbar-hide md:auto-cols-[48%] lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-3 lg:overflow-visible"
-          >
-            {testimonials.map((t, index) => (
-              <article
-                key={t.name}
-                className={`flex min-w-0 snap-start flex-col justify-between border-t border-[#D9D6CE] pt-5 pb-2 lg:border-t-0 lg:pt-0 lg:pb-0 ${
-                  index !== 0
-                    ? "lg:border-l lg:border-[#D9D6CE] lg:pl-7"
-                    : "lg:pr-7"
-                }`}
-              >
-                {/* Quote */}
-                <div>
-                  <Quote
-                    size={24}
-                    strokeWidth={0}
-                    fill="#E98524"
-                    className="mb-3 text-[#E98524]"
-                  />
+          {/* Reviews Carousel */}
+          <div className="min-w-0 lg:col-span-9 lg:border-l lg:border-[#E4E0D8] lg:pl-8">
 
-                  <blockquote className="max-w-sm text-[13px] leading-[1.8] text-[#34444A]">
-                    "{t.quote}"
-                  </blockquote>
-                </div>
-
-                {/* Author */}
-                <div className="mt-7 flex items-center gap-3">
-                  <Avatar name={t.name} src={t.avatar} />
-
+            <div
+              ref={trackRef}
+              className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth scrollbar-hide"
+            >
+              {testimonials.map((item) => (
+                <figure
+                  key={item.name}
+                  className="testimonial-card flex w-full shrink-0 snap-start flex-col justify-between border-r border-[#E4E0D8] px-6 py-2 first:pl-0 last:border-r-0 sm:w-1/2 lg:w-1/3"
+                >
                   <div>
-                    <h3 className="text-[12px] font-bold text-[#09232E]">
-                      {t.name}
-                    </h3>
-                    <p className="mt-1 text-[10px] text-[#777A76]">
-                      {t.company}
-                    </p>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+                    {/* Stars */}
+                    <div
+                      className="flex gap-1 text-[#C5A059]"
+                      aria-label="5 out of 5 stars"
+                    >
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <span key={i} className="text-sm">
+                          ★
+                        </span>
+                      ))}
+                    </div>
 
+                    {/* Quote */}
+                    <blockquote className="mt-5 text-[15px] leading-relaxed text-[#334155]">
+                      “{item.quote}”
+                    </blockquote>
+                  </div>
+
+                  {/* Client Details */}
+                  <figcaption className="mt-8 border-t border-[#E4E0D8]/80 pt-5">
+                    <div className="flex items-center gap-3">
+                      <Avatar
+                        name={item.name}
+                        src={item.avatar}
+                      />
+
+                      <div>
+                        <div className="text-sm font-semibold text-[#0B1B2B]">
+                          {item.name}
+                        </div>
+
+                        <div className="mt-0.5 text-xs text-[#5E6B7A]">
+                          {item.company}
+                        </div>
+                      </div>
+                    </div>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+
+          </div>
         </div>
       </div>
     </section>

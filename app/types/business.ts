@@ -56,7 +56,7 @@ export interface AboutContent {
 
 
 export interface HeroContent {
-  bigWord: string; // giant background word, keep it <= 7 letters
+  bigWord?: string; // giant background word, keep it <= 7 letters
   headlineLines: string[]; // plain lines, e.g. ["Independent Marine", "Surveys for"]
   headlineHighlight: string[]; // italic orange lines, e.g. ["Confident", "Decisions."]
   description: string;

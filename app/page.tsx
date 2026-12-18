@@ -8,7 +8,8 @@ import InspectionScope from './components/website/InspectionScope';
 import Coverage from './components/website/Coverage';
 import Testimonials from './components/website/Testimonials';
 import Footer from './components/website/Footer';
-import ContactForm from './components/website/ContactForm';
+import ServicesSection from './components/website/ServiceSection';
+import { ContactForm } from './components/website/ContactForm';
 
 function page() {
   const business = demoBusinesses.find(
@@ -23,6 +24,7 @@ function page() {
       <Navbar business={business} />
       <HeroSection  business={business} />
       <AboutSection business={business} />
+      <ServicesSection/>
       <ProcessSection />
       <InspectionScope/>
       <Coverage business={business} />

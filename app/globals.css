@@ -4,19 +4,15 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ========================================
-   ATLANTIC COAST — DESIGN SYSTEM
-======================================== */
-
 @theme inline {
   /* Typography */
-  --font-sans: var(--font-dm-sans);
-  --font-heading: var(--font-manrope);
-  --font-accent: var(--font-cormorant);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-accent: var(--font-cormorant), ui-serif, Georgia, serif;
 
   /* Brand Colors */
   --color-ocean: var(--ocean);
+  --color-deep: var(--deep);
   --color-ivory: var(--ivory);
   --color-orange: var(--orange);
   --color-sea-mist: var(--sea-mist);
@@ -79,17 +75,18 @@
 }
 
 /* ========================================
-   LIGHT THEME — ATLANTIC COAST
+   LIGHT THEME
 ======================================== */
 
 :root {
   /* Brand Palette */
   --ocean: #07343c;
+  --deep: #06222b; /* hero + footer dark */
   --ivory: #f5f1e8;
-  --orange: #e88935;
+  --orange: #e88935; /* CTA + small highlights only */
   --sea-mist: #dce6e1;
   --charcoal: #202b2c;
-  --slate: #667477;
+  --slate: #586669;
 
   /* Main Theme */
   --background: #f5f1e8;
@@ -113,11 +110,11 @@
 
   /* Muted */
   --muted: #eae7de;
-  --muted-foreground: #667477;
+  --muted-foreground: #586669;
 
-  /* Accent */
-  --accent: #e88935;
-  --accent-foreground: #ffffff;
+  /* Accent (shadcn hover/focus surface, NOT orange) */
+  --accent: #dce6e1;
+  --accent-foreground: #07343c;
 
   /* Destructive */
   --destructive: #c74735;
@@ -171,8 +168,8 @@
   --muted: #164d53;
   --muted-foreground: #b2c1bd;
 
-  --accent: #e88935;
-  --accent-foreground: #07343c;
+  --accent: #164d53;
+  --accent-foreground: #f5f1e8;
 
   --destructive: #e05d50;
 
@@ -207,12 +204,14 @@
 
   html {
     @apply font-sans;
+    overflow-x: clip;
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* fixed navbar offset for anchor links */
   }
 
   body {
     @apply bg-background text-foreground;
-    font-family: var(--font-dm-sans), sans-serif;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -223,7 +222,7 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-manrope), sans-serif;
+    @apply font-heading;
   }
 
   button,
@@ -240,41 +239,34 @@
 }
 
 /* ========================================
-   TYPOGRAPHY UTILITIES
+   CUSTOM UTILITIES (Tailwind v4)
+   Usage: <span className="font-accent-italic text-orange">Confident</span>
+   Other utilities (bg-ivory, text-ocean, bg-deep, font-heading,
+   font-accent, text-orange...) come automatically from @theme above.
 ======================================== */
 
-@layer utilities {
-  .font-heading {
-    font-family: var(--font-manrope), sans-serif;
-  }
+@utility font-accent-italic {
+  font-family: var(--font-accent);
+  font-style: italic;
+}
 
-  .font-body {
-    font-family: var(--font-dm-sans), sans-serif;
-  }
+/* Small uppercase label with orange line, e.g. "ABOUT ——" */
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--charcoal);
 
-  .font-accent {
-    font-family: var(--font-cormorant), serif;
-    font-style: italic;
-  }
-
-  .text-ocean {
-    color: var(--ocean);
-  }
-
-  .text-orange {
-    color: var(--orange);
-  }
-
-  .bg-ocean {
-    background-color: var(--ocean);
-  }
-
-  .bg-ivory {
-    background-color: var(--ivory);
-  }
-
-  .bg-sea-mist {
-    background-color: var(--sea-mist);
+  &::after {
+    content: "";
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--orange);
   }
 }
 

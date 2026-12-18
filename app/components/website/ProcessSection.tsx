@@ -1,302 +1,237 @@
 "use client";
 
-// components/ProcessSteps.tsx
-// npm i gsap @gsap/react lucide-react
-
-import { useRef } from "react";
-import {
-  ClipboardList,
-  FileText,
-  Ship,
-  ShieldCheck,
-  type LucideIcon,
-} from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 type Step = {
-  num: string;
-  icon: LucideIcon;
   title: string;
   desc: string;
-  tile: string; // icon tile gradient + glow
-  ring: string; // pulse ring color
-  numColor: string;
+  meta: string;
 };
 
 const steps: Step[] = [
   {
-    num: "01",
-    icon: ClipboardList,
     title: "Request a Survey",
-    desc: "Tell us about the vessel and your timeline.",
-    tile: "from-sky-400 to-sky-600 shadow-sky-500/30",
-    ring: "border-sky-400/60",
-    numColor: "text-sky-600",
+    desc: "Share vessel details, marina location, and your target survey date. We confirm a dockside slot that works for you and the seller.",
+    meta: "Quick scheduling",
   },
   {
-    num: "02",
-    icon: Ship,
-    title: "Vessel Inspection",
-    desc: "Hull to systems, inspected on site.",
-    tile: "from-teal-400 to-teal-600 shadow-teal-500/30",
-    ring: "border-teal-400/60",
-    numColor: "text-teal-600",
+    title: "Dockside & Haul-Out Inspection",
+    desc: "Thorough on-site review of hull, structure, and onboard systems, with a sea trial where the survey type calls for it.",
+    meta: "On the dock & on the water",
   },
   {
-    num: "03",
-    icon: FileText,
-    title: "Detailed Report",
-    desc: "Findings with photos and clear priorities.",
-    tile: "from-orange-400 to-orange-600 shadow-orange-500/30",
-    ring: "border-orange-400/60",
-    numColor: "text-orange-600",
+    title: "Written Findings Report",
+    desc: "Clear photo documentation, priority ratings, and actionable notes. Written to be accepted by lenders and insurers.",
+    meta: "Photo-backed PDF",
   },
   {
-    num: "04",
-    icon: ShieldCheck,
-    title: "Confident Decision",
-    desc: "Buy, negotiate or insure with full facts.",
-    tile: "from-indigo-400 to-indigo-600 shadow-indigo-500/30",
-    ring: "border-indigo-400/60",
-    numColor: "text-indigo-600",
+    title: "Buy, Insure or Negotiate",
+    desc: "Move forward with documented facts for lenders, insurers, or sellers, and a walkthrough of every finding.",
+    meta: "Plain-language review",
   },
 ];
 
-export default function ProcessSteps() {
-  const root = useRef<HTMLElement>(null);
+/** Decorative sample-report preview. Swap for a real screenshot of a sample report when you have one. */
+function ReportPreview() {
+  const rows = [
+    { tone: "bg-orange", w: "w-3/4" },
+    { tone: "bg-ocean/60", w: "w-2/3" },
+    { tone: "bg-ocean/25", w: "w-4/5" },
+  ];
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(
-        {
-          desktop: "(min-width: 1024px)",
-          mobile: "(max-width: 1023px)",
-          reduce: "(prefers-reduced-motion: reduce)",
-        },
-        (ctx) => {
-          const { desktop, reduce } = ctx.conditions as {
-            desktop: boolean;
-            mobile: boolean;
-            reduce: boolean;
-          };
+  return (
+    <div
+      aria-hidden
+      className="mt-8 w-full max-w-xs rounded-lg border border-border bg-white p-5 shadow-[0_30px_60px_-30px_rgba(6,34,43,0.35)]"
+    >
+      <div className="flex items-center justify-between border-b border-border pb-3">
+        <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-ocean">
+          Survey Report
+        </span>
+        <span className="text-[10px] text-slate">Page 1</span>
+      </div>
 
-          // Reduced motion: sab direct dikhao
-          if (reduce) {
-            gsap.set(
-              ".ps-label, .ps-rule, .ps-line, .ps-card, .ps-track, .ps-track-fill",
-              { autoAlpha: 1, x: 0, y: 0, yPercent: 0 },
-            );
-            gsap.set(".ps-track-fill", { scale: 1 });
-            return;
-          }
+      <div className="mt-4 space-y-2">
+        <div className="h-2 w-2/3 rounded-full bg-charcoal/15" />
+        <div className="h-2 w-1/2 rounded-full bg-charcoal/10" />
+      </div>
 
-          const cards = gsap.utils.toArray<HTMLElement>(".ps-card");
-          const icons = gsap.utils.toArray<HTMLElement>(".ps-icon");
-          const rings = gsap.utils.toArray<HTMLElement>(".ps-ring");
-          const nums = gsap.utils.toArray<HTMLElement>(".ps-num");
+      <div className="mt-5 space-y-3">
+        {rows.map((row, i) => (
+          <div key={i} className="flex items-center gap-3">
+            <span className={`h-2 w-2 shrink-0 rounded-full ${row.tone}`} />
+            <div className={`h-2 rounded-full bg-charcoal/10 ${row.w}`} />
+          </div>
+        ))}
+      </div>
 
-          let introDone = false;
-
-          // Intro ke baad icons par pulse loop
-          const pulse = gsap.timeline({
-            paused: true,
-            repeat: -1,
-            repeatDelay: 1.6,
-          });
-          rings.forEach((ring, i) => {
-            pulse.fromTo(
-              ring,
-              { scale: 1, autoAlpha: 0.6 },
-              { scale: 1.8, autoAlpha: 0, duration: 1, ease: "power2.out" },
-              i * 0.5,
-            );
-          });
-
-          const tl = gsap.timeline({
-            defaults: { ease: "power3.out" },
-            scrollTrigger: {
-              trigger: root.current,
-              start: "top 80%",
-              once: true,
-            },
-            onComplete: () => {
-              introDone = true;
-              // Hover CSS ke liye leftover transforms hatao
-              gsap.set([...cards, ...icons], { clearProps: "transform" });
-              pulse.play();
-            },
-          });
-
-          // Heading: eyebrow slide + orange rule draw + title masked line reveal
-          tl.fromTo(
-            ".ps-label",
-            { autoAlpha: 0, y: 14 },
-            { autoAlpha: 1, y: 0, duration: 0.5 },
-          )
-            .fromTo(
-              ".ps-rule",
-              { scaleX: 0, transformOrigin: "left center" },
-              { scaleX: 1, duration: 0.5, ease: "power2.out" },
-              0.15,
-            )
-            .fromTo(
-              ".ps-line",
-              { autoAlpha: 0, yPercent: 100 },
-              {
-                autoAlpha: 1,
-                yPercent: 0,
-                duration: 0.8,
-                stagger: 0.12,
-                ease: "power4.out",
-              },
-              0.1,
-            );
-
-          // Connector line: base fade-in, phir rangeen fill draw hoti hai
-          tl.fromTo(
-            ".ps-track",
-            { autoAlpha: 0 },
-            { autoAlpha: 1, duration: 0.4 },
-            0.4,
-          ).fromTo(
-            ".ps-track-fill",
-            desktop
-              ? { autoAlpha: 1, scaleX: 0, transformOrigin: "left center" }
-              : { autoAlpha: 1, scaleY: 0, transformOrigin: "center top" },
-            desktop
-              ? { scaleX: 1, duration: 1.9, ease: "none" }
-              : { scaleY: 1, duration: 1.9, ease: "none" },
-            0.75,
-          );
-
-          // Step by step choreography (line ke saath sync)
-          cards.forEach((card, i) => {
-            const at = 0.5 + i * 0.6;
-            const counter = { v: 0 };
-
-            tl.fromTo(
-              card,
-              { autoAlpha: 0, y: 48, scale: 0.94 },
-              { autoAlpha: 1, y: 0, scale: 1, duration: 0.7 },
-              at,
-            )
-              .fromTo(
-                icons[i],
-                { scale: 0, rotate: -90 },
-                { scale: 1, rotate: 0, duration: 0.6, ease: "back.out(2)" },
-                at + 0.2,
-              )
-              .fromTo(
-                rings[i],
-                { scale: 1, autoAlpha: 0.7 },
-                { scale: 1.9, autoAlpha: 0, duration: 0.8, ease: "power2.out" },
-                at + 0.5,
-              )
-              .to(
-                counter,
-                {
-                  v: i + 1,
-                  duration: 0.5,
-                  snap: { v: 1 },
-                  ease: "none",
-                  onUpdate: () => {
-                    nums[i].textContent = String(counter.v).padStart(2, "0");
-                  },
-                },
-                at + 0.3,
-              );
-          });
-
-          // Pulse sirf tab chale jab section visible ho
-          ScrollTrigger.create({
-            trigger: root.current,
-            start: "top bottom",
-            end: "bottom top",
-            onToggle: (self) => {
-              if (!introDone) return;
-              if (self.isActive) pulse.play();
-              else pulse.pause();
-            },
-          });
-        },
-      );
-    },
-    { scope: root },
+      <div className="mt-5 grid grid-cols-2 gap-2">
+        <div className="aspect-[4/3] rounded bg-sea-mist" />
+        <div className="aspect-[4/3] rounded bg-muted" />
+      </div>
+    </div>
   );
+}
+
+export default function ProcessSection() {
+  const listRef = useRef<HTMLOListElement>(null);
+  const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const [progress, setProgress] = useState(0);
+  const [active, setActive] = useState(-1);
+  const [seen, setSeen] = useState<Set<number>>(new Set());
+
+  // Scroll progress (line fill) and active step
+  useEffect(() => {
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const list = listRef.current;
+      if (!list) return;
+
+      const rect = list.getBoundingClientRect();
+      const trigger = window.innerHeight * 0.55;
+      const p = Math.min(1, Math.max(0, (trigger - rect.top) / rect.height));
+      setProgress(p);
+
+      let current = -1;
+      stepRefs.current.forEach((el, i) => {
+        if (el && el.getBoundingClientRect().top < trigger) current = i;
+      });
+      setActive(current);
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  // Fade-up reveal
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const i = Number((entry.target as HTMLElement).dataset.index);
+            setSeen((prev) => new Set(prev).add(i));
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    stepRefs.current.forEach((el) => el && observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
-      ref={root}
       id="process"
-      className="bg-[#f3f5f7] px-5 py-14 sm:px-8"
+      className="border-t border-border bg-[#f5f1e8] px-6 py-24 sm:px-10 lg:py-32"
     >
-      <div className="mx-auto max-w-6xl">
-        {/* Heading */}
-        <div className="mb-10 max-w-xl">
-          <div className="flex items-center gap-3">
-            <span className="ps-label text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1c2b3a] opacity-0">
-              Our Process
-            </span>
-            <span className="ps-rule h-[2px] w-10 bg-[#f26a1b]" />
+      <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+        {/* Left: sticky heading */}
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-charcoal">
+            <span>Survey Workflow</span>
+            <span className="h-px w-8 bg-orange" />
           </div>
-          <h2 className="mt-3 text-[30px] font-extrabold leading-[1.1] tracking-tight text-[#1c2b3a] sm:text-[36px]">
-            <span className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
-              <span className="ps-line block opacity-0">A Clear &amp;</span>
-            </span>
-            <span className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
-              <span className="ps-line block opacity-0">Simple Process.</span>
-            </span>
+
+          <h2 className="mt-5 font-heading text-4xl font-light leading-[1.1] tracking-[-0.02em] text-charcoal sm:text-5xl">
+            From Scheduling to{" "}
+            <span className="font-accent-italic text-[1.08em] font-medium text-orange">
+              Survey
+            </span>{" "}
+            Report.
           </h2>
+
+          <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-slate">
+            From the first message to the final walkthrough, you always know
+            what happens next and what you will receive.
+          </p>
+
+          <Link
+            href="#contact"
+            className="mt-8 inline-flex items-center gap-2 rounded-2xl bg-ocean px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
+          >
+            Request a Survey
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
         </div>
 
-        {/* Steps */}
-        <ol className="relative mx-auto grid max-w-md gap-6 lg:max-w-none lg:grid-cols-4">
-          {/* Connector: mobile = vertical (left), desktop = horizontal (icon level) */}
+        {/* Right: timeline */}
+        <ol ref={listRef} className="relative">
+          {/* base line */}
           <span
-            aria-hidden="true"
-            className="ps-track absolute bottom-11 left-[43px] top-11 w-0.5 rounded-full bg-[#d5dde3] opacity-0 lg:bottom-auto lg:left-[calc((100%-4.5rem)/8)] lg:right-[calc((100%-4.5rem)/8)] lg:top-[43px] lg:h-0.5 lg:w-auto"
+            aria-hidden
+            className="absolute left-0 top-0 h-full w-px bg-border"
           />
+          {/* progress line */}
           <span
-            aria-hidden="true"
-            className="ps-track-fill absolute bottom-11 left-[43px] top-11 w-0.5 rounded-full bg-gradient-to-b from-sky-400 via-orange-400 to-indigo-400 opacity-0 lg:bottom-auto lg:left-[calc((100%-4.5rem)/8)] lg:right-[calc((100%-4.5rem)/8)] lg:top-[43px] lg:h-0.5 lg:w-auto lg:bg-gradient-to-r"
+            aria-hidden
+            className="absolute left-0 top-0 w-px bg-orange"
+            style={{ height: `${progress * 100}%` }}
           />
 
-          {steps.map((s) => (
-            <li
-              key={s.num}
-              className="ps-card relative z-10 flex items-center gap-4 rounded-[28px] border border-white bg-white p-4 opacity-0 shadow-[0_15px_45px_rgba(28,43,58,0.07)] transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_22px_55px_rgba(28,43,58,0.13)] lg:flex-col lg:gap-3 lg:text-center"
-            >
-              <div className="relative shrink-0">
+          {steps.map((step, i) => {
+            const reached = i <= active;
+            const visible = seen.has(i);
+
+            return (
+              <li
+                key={step.title}
+                ref={(el) => {
+                  stepRefs.current[i] = el;
+                }}
+                data-index={i}
+                className={`relative pb-16 pl-8 transition-all duration-700 ease-out last:pb-0 sm:pl-12 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${
+                  visible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
+                }`}
+              >
+                {/* dot on the line */}
                 <span
-                  className={`ps-ring pointer-events-none absolute inset-0 rounded-full border-2 opacity-0 ${s.ring}`}
+                  aria-hidden
+                  className={`absolute left-0 top-6 h-2.5 w-2.5 -translate-x-1/2 rounded-full ring-4 ring-[#f5f1e8] transition-colors duration-500 ${
+                    reached ? "bg-orange" : "bg-charcoal/20"
+                  }`}
                 />
-                <div
-                  className={`ps-icon grid size-14 place-items-center rounded-full bg-gradient-to-br text-white shadow-lg ${s.tile}`}
-                >
-                  <s.icon size={26} strokeWidth={1.8} aria-hidden="true" />
-                </div>
-              </div>
 
-              <div className="min-w-0 leading-tight">
-                <p
-                  className={`ps-num text-[11px] font-bold tabular-nums ${s.numColor}`}
+                <span
+                  aria-hidden
+                  className={`block font-heading text-7xl font-light leading-none tracking-tight transition-colors duration-500 sm:text-8xl ${
+                    reached ? "text-orange" : "text-ocean/15"
+                  }`}
                 >
-                  {s.num}
-                </p>
-                <h3 className="mt-0.5 text-[14px] font-bold text-[#1c2b3a]">
-                  {s.title}
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+
+                <h3 className="mt-5 font-heading text-xl font-medium tracking-tight text-charcoal sm:text-2xl">
+                  {step.title}
                 </h3>
-                <p className="mt-1 text-[12px] leading-snug text-[#5b6875]">
-                  {s.desc}
+                <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-slate">
+                  {step.desc}
                 </p>
-              </div>
-            </li>
-          ))}
+                <p className="mt-4 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-ocean">
+                  <span className="h-1.5 w-1.5 rounded-full bg-orange" />
+                  {step.meta}
+                </p>
+
+                {i === 2 && <ReportPreview />}
+              </li>
+            );
+          })}
         </ol>
       </div>
     </section>

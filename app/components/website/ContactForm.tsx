@@ -1,298 +1,168 @@
-"use client";
-
-// components/website/ContactForm.tsx
-// npm i lucide-react
-// Background: /public/images/contact.webp (beach photo)
-
-import Image from "next/image";
-import { useState, type FormEvent, type ReactNode } from "react";
-import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
-
-export type ContactData = {
-  title: string;
-  description: string;
-  image: string;
-  surveyTypes: string[];
-  submitLabel: string;
-  endpoint: string; // POST JSON yaha jayega
-};
-
-export const defaultContact: ContactData = {
-  title: "Request a Survey Quote",
-  description:
-    "Tell us about your vessel and we'll get back to you with scheduling and a tailored quote.",
-  image: "/images/footer.webp",
-  surveyTypes: [
-    "Pre-Purchase Survey",
-    "Insurance Condition & Valuation",
-    "Fair Market Appraisal",
-    "Damage & Claims Inspection",
-  ],
-  submitLabel: "Request a Survey",
-  endpoint: "/api/quote",
-};
-
-const NAVY = "#0f2a44";
-
-type Status = "idle" | "sending" | "success" | "error";
-
-export default function ContactForm({
-  data = defaultContact,
-  slug,
-}: {
-  data?: ContactData;
-  slug?: string; // per-business route slug, server ko batane ke liye
-}) {
-  const [status, setStatus] = useState<Status>("idle");
-
-  async function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (status === "sending") return;
-
-    const form = e.currentTarget;
-    const fd = new FormData(form);
-
-    // Honeypot: bots ye field bhar dete hain
-    if (fd.get("website")) {
-      setStatus("success");
-      return;
-    }
-
-    setStatus("sending");
-    try {
-      const res = await fetch(data.endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...Object.fromEntries(fd), slug }),
-      });
-      if (!res.ok) throw new Error("Request failed");
-      form.reset();
-      setStatus("success");
-    } catch {
-      setStatus("error");
-    }
-  }
-
+export function ContactForm() {
   return (
     <section
-      id="contact"
-      className="relative isolate overflow-hidden px-5 py-16 sm:px-8 lg:px-14 lg:py-24"
+      id="quote"
+      className="relative bg-[#0F2338] py-24 border-b border-white/10"
     >
-      <Image
-        src={data.image}
-        alt=""
-        fill
-        sizes="100vw"
-        aria-hidden="true"
-        className="pointer-events-none -z-10 select-none object-cover"
-      />
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left Column — High Contrast Authority */}
+          <div className="lg:col-span-5">
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#C5A059]">
+              Schedule an Inspection
+            </p>
+            <h2 className="mt-4 text-4xl font-light tracking-tight text-[#F8F7F4] sm:text-5xl">
+              Request a{" "}
+              <span className="font-serif italic text-[#C5A059]">Survey</span>{" "}
+              Quote.
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-[#CBD5E1]">
+              Share your vessel details and marina location. We will follow up
+              within 24 hours with availability, haul-out coordination, and a
+              clear quote.
+            </p>
 
-      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        {/* Left copy */}
-        <div className="max-w-sm">
-          <h2
-            className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl"
-            style={{ color: NAVY }}
-          >
-            {data.title}
-          </h2>
-          <p className="mt-5 text-sm leading-relaxed text-[#0f2a44]/85 sm:text-base">
-            {data.description}
-          </p>
-        </div>
+            {/* Trust Anchors to balance form height */}
+            <dl className="mt-10 space-y-5 border-t border-white/10 pt-8 text-sm">
+              <div className="flex items-start justify-between gap-4">
+                <dt className="text-xs uppercase tracking-[0.15em] text-[#94A3B8]">
+                  Response Time
+                </dt>
+                <dd className="font-medium text-[#F8F7F4]">
+                  Within 24 Hours
+                </dd>
+              </div>
+              <div className="flex items-start justify-between gap-4 border-t border-white/10 pt-5">
+                <dt className="text-xs uppercase tracking-[0.15em] text-[#94A3B8]">
+                  Direct Line
+                </dt>
+                <dd>
+                  <a
+                    href="tel:+19545550184"
+                    className="font-medium text-[#C5A059] hover:text-[#D4B06A]"
+                  >
+                    (954) 555-0184
+                  </a>
+                </dd>
+              </div>
+              <div className="flex items-start justify-between gap-4 border-t border-white/10 pt-5">
+                <dt className="text-xs uppercase tracking-[0.15em] text-[#94A3B8]">
+                  Standards
+                </dt>
+                <dd className="font-medium text-[#F8F7F4]">
+                  SAMS® · ABYC · USCG Compliant
+                </dd>
+              </div>
+            </dl>
+          </div>
 
-        {/* Form card */}
-        <div className="rounded-3xl border border-white/60 bg-white/95 p-5 shadow-[0_24px_60px_rgba(15,42,68,0.18)] backdrop-blur-sm sm:p-8">
-          {status === "success" ? (
-            <div
-              role="status"
-              className="flex min-h-[320px] flex-col items-center justify-center text-center"
-            >
-              <CheckCircle2
-                size={48}
-                strokeWidth={1.6}
-                color="#1f9d6b"
-                aria-hidden="true"
-              />
-              <h3
-                className="mt-4 text-2xl font-bold"
-                style={{ color: NAVY }}
-              >
-                Request received
-              </h3>
-              <p className="mt-2 max-w-sm text-sm text-[#44546a]">
-                Thanks. We&apos;ll reach out shortly to confirm scheduling and
-                send your quote.
-              </p>
-              <button
-                type="button"
-                onClick={() => setStatus("idle")}
-                className="mt-6 text-sm font-semibold underline underline-offset-4"
-                style={{ color: NAVY }}
-              >
-                Send another request
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={onSubmit} noValidate={false} className="grid gap-4">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Full Name" htmlFor="fullName">
+          {/* Right Column — Crisp White Form Card */}
+          <div className="lg:col-span-7">
+            <form className="rounded-2xl bg-white p-7 shadow-2xl shadow-black/25 sm:p-10">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label className="block text-xs font-medium text-[#334155]">
+                    Full Name *
+                  </label>
                   <input
-                    id="fullName"
-                    name="fullName"
                     type="text"
                     required
-                    autoComplete="name"
-                    className={inputCls}
+                    placeholder="John Anderson"
+                    className="mt-1.5 w-full rounded-lg border border-[#E4E0D8] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#0B1B2B] placeholder:text-[#94A3B8] focus:border-[#0B1B2B] focus:bg-white focus:outline-none"
                   />
-                </Field>
-                <Field label="Email Address" htmlFor="email">
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-[#334155]">
+                    Email Address *
+                  </label>
                   <input
-                    id="email"
-                    name="email"
                     type="email"
                     required
-                    autoComplete="email"
-                    className={inputCls}
+                    placeholder="john@example.com"
+                    className="mt-1.5 w-full rounded-lg border border-[#E4E0D8] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#0B1B2B] placeholder:text-[#94A3B8] focus:border-[#0B1B2B] focus:bg-white focus:outline-none"
                   />
-                </Field>
-                <Field label="Phone Number" htmlFor="phone">
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-[#334155]">
+                    Phone Number *
+                  </label>
                   <input
-                    id="phone"
-                    name="phone"
                     type="tel"
                     required
-                    autoComplete="tel"
-                    className={inputCls}
+                    placeholder="(954) 555-0199"
+                    className="mt-1.5 w-full rounded-lg border border-[#E4E0D8] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#0B1B2B] placeholder:text-[#94A3B8] focus:border-[#0B1B2B] focus:bg-white focus:outline-none"
                   />
-                </Field>
-                <Field label="Survey Type" htmlFor="surveyType">
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-[#334155]">
+                    Survey Type *
+                  </label>
                   <select
-                    id="surveyType"
-                    name="surveyType"
                     required
-                    defaultValue=""
-                    className={`${inputCls} cursor-pointer appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%228%22 viewBox=%220 0 12 8%22 fill=%22none%22 stroke=%22%230f2a44%22 stroke-width=%221.8%22><path d=%22M1 1.5l5 5 5-5%22/></svg>')] bg-[length:12px_8px] bg-[right_2px_center] bg-no-repeat pr-6`}
+                    className="mt-1.5 w-full rounded-lg border border-[#E4E0D8] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#0B1B2B] focus:border-[#0B1B2B] focus:bg-white focus:outline-none"
                   >
-                    <option value="" disabled>
-                      Select a type
-                    </option>
-                    {data.surveyTypes.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
+                    <option value="">Select a type</option>
+                    <option value="pre-purchase">Pre-Purchase Survey</option>
+                    <option value="insurance">Insurance Condition & Valuation</option>
+                    <option value="damage">Damage & Claims Inspection</option>
+                    <option value="appraisal">Fair Market Appraisal</option>
                   </select>
-                </Field>
-                <Field label="Boat Year / Make / Model" htmlFor="boat">
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-[#334155]">
+                    Boat Year / Make / Model *
+                  </label>
                   <input
-                    id="boat"
-                    name="boat"
                     type="text"
                     required
-                    placeholder="2018 Grady-White 325"
-                    className={inputCls}
+                    placeholder="2018 Grady-White 306"
+                    className="mt-1.5 w-full rounded-lg border border-[#E4E0D8] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#0B1B2B] placeholder:text-[#94A3B8] focus:border-[#0B1B2B] focus:bg-white focus:outline-none"
                   />
-                </Field>
-                <Field label="Vessel Length (ft)" htmlFor="length">
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-[#334155]">
+                    Vessel Length (ft) *
+                  </label>
                   <input
-                    id="length"
-                    name="length"
                     type="number"
-                    inputMode="numeric"
-                    min={1}
-                    max={400}
                     required
-                    className={inputCls}
+                    placeholder="30"
+                    className="mt-1.5 w-full rounded-lg border border-[#E4E0D8] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#0B1B2B] placeholder:text-[#94A3B8] focus:border-[#0B1B2B] focus:bg-white focus:outline-none"
                   />
-                </Field>
-              </div>
+                </div>
 
-              <Field label="Marina / Location" htmlFor="marina">
-                <input
-                  id="marina"
-                  name="marina"
-                  type="text"
-                  required
-                  autoComplete="off"
-                  className={inputCls}
-                />
-              </Field>
-
-              {/* Honeypot, users ko dikhta nahi */}
-              <div className="absolute -left-[9999px]" aria-hidden="true">
-                <label htmlFor="website">Website</label>
-                <input
-                  id="website"
-                  name="website"
-                  type="text"
-                  tabIndex={-1}
-                  autoComplete="off"
-                />
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-medium text-[#334155]">
+                    Marina / Location *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Fort Lauderdale / Bahia Mar"
+                    className="mt-1.5 w-full rounded-lg border border-[#E4E0D8] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#0B1B2B] placeholder:text-[#94A3B8] focus:border-[#0B1B2B] focus:bg-white focus:outline-none"
+                  />
+                </div>
               </div>
 
               <button
                 type="submit"
-                disabled={status === "sending"}
-                className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-4 text-sm font-bold text-white shadow-lg transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0f2a44] disabled:cursor-not-allowed disabled:opacity-70"
-                style={{ backgroundColor: NAVY }}
+                className="mt-7 w-full rounded-full bg-[#0B1B2B] px-6 py-3.5 text-sm font-medium text-[#F8F7F4] transition-colors hover:bg-[#162E47]"
               >
-                {status === "sending" ? (
-                  <>
-                    <Loader2
-                      size={18}
-                      className="animate-spin"
-                      aria-hidden="true"
-                    />
-                    Sending...
-                  </>
-                ) : (
-                  <>
-                    {data.submitLabel}
-                    <ArrowRight size={18} aria-hidden="true" />
-                  </>
-                )}
+                Request a Survey →
               </button>
 
-              <p
-                aria-live="polite"
-                className="min-h-5 text-center text-sm text-red-700"
-              >
-                {status === "error"
-                  ? "Something went wrong. Please try again or call us directly."
-                  : ""}
+              <p className="mt-3 text-center text-xs text-[#5E6B7A]">
+                No obligation · Direct response from your surveyor
               </p>
             </form>
-          )}
+          </div>
         </div>
       </div>
     </section>
-  );
-}
-
-/* ---------- helpers ---------- */
-
-const inputCls =
-  "mt-1 block w-full bg-transparent text-[15px] text-[#0f2a44] outline-none placeholder:text-[#0f2a44]/35";
-
-function Field({
-  label,
-  htmlFor,
-  children,
-}: {
-  label: string;
-  htmlFor: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="rounded-xl border border-[#0f2a44]/12 bg-white px-4 py-3 transition focus-within:border-[#0f2a44] focus-within:ring-2 focus-within:ring-[#0f2a44]/15">
-      <label
-        htmlFor={htmlFor}
-        className="block text-xs font-semibold text-[#0f2a44]"
-      >
-        {label} <span aria-hidden="true">*</span>
-      </label>
-      {children}
-    </div>
   );
 }

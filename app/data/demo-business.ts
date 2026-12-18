@@ -18,7 +18,6 @@ export const demoBusinesses: Business[] = [
     },
 
     hero: {
-      bigWord: "MARINE",
       headlineLines: ["Independent Marine", "Surveys for"],
       headlineHighlight: ["Confident", "Decisions."],
       description:
@@ -26,7 +25,7 @@ export const demoBusinesses: Business[] = [
       primaryCtaLabel: "Request a Survey",
       secondaryCtaLabel: "Sample Report (PDF)",
       sampleReportUrl: "/sample-report.pdf",
-      backgroundImage: "/images/bg-hero1.png",
+      backgroundImage: "/images/bghero.png",
       backgroundAlt: "Dramatic ocean sunset",
       yachtImage: "/images/yatch.png",
       yachtAlt: "Luxury yacht",
